@@ -1,0 +1,52 @@
+/* THEME — Punjabi (Gurmukhi) edition (PathShila × iDreamCareer).
+   Palette sampled from the PathShila logo: sky blue, leaf green, sun yellow, deep navy ink.
+   Change a colour here and it changes on every screen, question and option. */
+
+/* Gurmukhi fonts (Noto Sans / Noto Serif Gurmukhi, SIL OFL) — bundled locally, Gurmukhi subset only. */
+@font-face { font-family: "Noto Sans Gurmukhi"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/noto-sans-gurmukhi-gurmukhi-400-normal.woff2") format("woff2"); unicode-range: U+0951-0952,U+0964-0965,U+0A01-0A76,U+200C-200D,U+20B9,U+25CC,U+262C,U+A830-A839; }
+@font-face { font-family: "Noto Sans Gurmukhi"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/noto-sans-gurmukhi-gurmukhi-500-normal.woff2") format("woff2"); unicode-range: U+0951-0952,U+0964-0965,U+0A01-0A76,U+200C-200D,U+20B9,U+25CC,U+262C,U+A830-A839; }
+@font-face { font-family: "Noto Sans Gurmukhi"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/noto-sans-gurmukhi-gurmukhi-600-normal.woff2") format("woff2"); unicode-range: U+0951-0952,U+0964-0965,U+0A01-0A76,U+200C-200D,U+20B9,U+25CC,U+262C,U+A830-A839; }
+@font-face { font-family: "Noto Sans Gurmukhi"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/noto-sans-gurmukhi-gurmukhi-700-normal.woff2") format("woff2"); unicode-range: U+0951-0952,U+0964-0965,U+0A01-0A76,U+200C-200D,U+20B9,U+25CC,U+262C,U+A830-A839; }
+@font-face { font-family: "Noto Sans Gurmukhi"; font-weight: 800; font-style: normal; font-display: swap; src: url("../fonts/noto-sans-gurmukhi-gurmukhi-800-normal.woff2") format("woff2"); unicode-range: U+0951-0952,U+0964-0965,U+0A01-0A76,U+200C-200D,U+20B9,U+25CC,U+262C,U+A830-A839; }
+@font-face { font-family: "Noto Serif Gurmukhi"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/noto-serif-gurmukhi-gurmukhi-600-normal.woff2") format("woff2"); unicode-range: U+0951-0952,U+0964-0965,U+0A01-0A76,U+200C-200D,U+20B9,U+25CC,U+262C,U+A830-A839; }
+@font-face { font-family: "Noto Serif Gurmukhi"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/noto-serif-gurmukhi-gurmukhi-700-normal.woff2") format("woff2"); unicode-range: U+0951-0952,U+0964-0965,U+0A01-0A76,U+200C-200D,U+20B9,U+25CC,U+262C,U+A830-A839; }
+
+:root {
+  --brand: #1A73C8;       /* primary: buttons, Kabir's bubbles, progress, icons (PathShila blue) */
+  --brand-d: #135AA3;     /* primary, hovered */
+  --brand-rgb: 26 115 200;
+  --accent: #F2D352;      /* secondary: bars, chips (PathShila yellow) */
+  --ink: #0E2B50;         /* text on light surfaces, dark cards */
+  --ink-rgb: 14 43 80;
+  --tint: #DDEBFA;        /* page background, soft chips */
+  --tint-2: #EEF5FD;
+  --tint-line: #C7DDF5;
+  --tint-text: #BBD8F7;   /* secondary text on dark */
+  --dark-1: #0F4C94; --dark-2: #0B2F63; --dark-3: #08213F;   /* dark cover gradient */
+  --glow-1: #12427f; --glow-2: #0f5a7a;                      /* page backdrop glows (desktop) */
+  --band: #1A73C8; --srcbox: #0A2146;                        /* footer ticker */
+  --grad: linear-gradient(90deg, #4EA9F5, #86C69B, #F2D352); /* the logo's blue → green → yellow */
+  --prog-fill: var(--grad); --bar-a: var(--grad); --bar-b: var(--grad);
+  --serif: "Lora", "Noto Serif Gurmukhi", Georgia, "Times New Roman", serif;
+  --sans: "Inter", "Noto Sans Gurmukhi", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  --tx: 1.1;              /* text-size multiplier (Gurmukhi reads smaller than Latin at the same size) */
+}
+
+/* ---- Gurmukhi typography: no tracking / uppercase / italics (they break the shirorekha), roomier lines ---- */
+html[lang="pa"] * { letter-spacing: 0 !important; text-transform: none !important; }
+html[lang="pa"] .disc { font-style: normal; }
+html[lang="pa"] h1.t, html[lang="pa"] h1.cover-t { line-height: 1.38; }
+html[lang="pa"] .line h2, html[lang="pa"] .stat .big { line-height: 1.35; }
+html[lang="pa"] .sub, html[lang="pa"] .cover-sub, html[lang="pa"] .stat p, html[lang="pa"] .how li, html[lang="pa"] .goal { line-height: 1.6; }
+html[lang="pa"] .bub, html[lang="pa"] .line p, html[lang="pa"] .career p { line-height: 1.58; }
+html[lang="pa"] .opt, html[lang="pa"] .opt .dn strong, html[lang="pa"] .opt .dn small { line-height: 1.42; }
+html[lang="pa"] .chip, html[lang="pa"] .badge, html[lang="pa"] .cast small { line-height: 1.5; }
+/* small labels need a little more size in Gurmukhi to stay legible */
+html[lang="pa"] .chip { font-size: max(calc(11px * var(--tx, 1)), calc(18 * var(--px) * var(--tx, 1))); }
+html[lang="pa"] .badge, html[lang="pa"] .cast small { font-size: max(calc(11px * var(--tx, 1)), calc(20 * var(--px) * var(--tx, 1))); }
+html[lang="pa"] .cover-sub, html[lang="pa"] h1.t, html[lang="pa"] h1.cover-t { text-wrap: balance; }
+
+/* ---- Brand details ---- */
+.logo-bs { aspect-ratio: 1012 / 192; height: max(18px, calc(28 * var(--px))); }          /* PathShila wordmark is wider than BlueSpring's */
+.pill.big .logo-bs { height: max(18px, calc(30 * var(--px))); }
+.dark .ring { border-color: var(--accent); }

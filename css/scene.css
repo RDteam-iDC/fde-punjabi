@@ -1,0 +1,192 @@
+/* scene.css — contextual backgrounds, props, call-out chips, character expressions and the extra screens.
+   Every colour is derived from the theme variables (--brand, --accent, --ink, --tint), so it re-colours with theme.css. */
+
+/* ---------- scene palettes: day (default) · dawn · dusk · night ---------- */
+.scn {
+  --sky1: color-mix(in srgb, var(--brand) 24%, #fff); --sky2: color-mix(in srgb, var(--accent) 14%, #fff);
+  --far: color-mix(in srgb, var(--brand) 24%, #fff); --mid: color-mix(in srgb, var(--brand) 40%, #fff);
+  --hosp: #fff; --wall: color-mix(in srgb, var(--brand) 10%, #fff); --wall2: color-mix(in srgb, var(--brand) 18%, #fff);
+  --floor: color-mix(in srgb, var(--brand) 26%, #fff); --floor2: color-mix(in srgb, var(--brand) 38%, #fff);
+  --furn: color-mix(in srgb, var(--brand) 55%, #fff); --furn2: color-mix(in srgb, var(--brand) 75%, var(--ink));
+  --dark: var(--ink); --screen: color-mix(in srgb, var(--ink) 86%, var(--brand)); --lit: #FFD76A; --win: #fff; --panel: color-mix(in srgb, var(--ink) 90%, var(--brand)); --panel2: color-mix(in srgb, var(--brand) 16%, #fff);
+  --ground: color-mix(in srgb, var(--brand) 44%, #fff); --road: color-mix(in srgb, var(--ink) 55%, #fff); --tree: #49B684; --trunk: #7A5A45; --cloud: #fff; --sun: #FFC83D; --moon: #FFF5CF;
+  --frame: color-mix(in srgb, var(--brand) 68%, var(--ink)); --lamp: var(--brand); --door: color-mix(in srgb, var(--brand) 46%, #fff); --doorin: color-mix(in srgb, var(--brand) 22%, #fff);
+  --ceil: color-mix(in srgb, var(--brand) 8%, #fff); --floorglow: #fff; --darkwall: color-mix(in srgb, var(--ink) 94%, var(--brand)); --rack: color-mix(in srgb, var(--ink) 70%, var(--brand)); --rack2: color-mix(in srgb, var(--ink) 84%, var(--brand));
+  --unit: color-mix(in srgb, var(--ink) 55%, var(--brand)); --vent: color-mix(in srgb, var(--brand) 40%, var(--ink)); --cable: var(--accent); --green: #2DB67D; --red: #E5484D;
+  --gl1: color-mix(in srgb, var(--brand) 55%, transparent); --gl2: transparent; --beam: #FFE9A8; --ring: color-mix(in srgb, var(--brand) 30%, var(--ink)); --hl: var(--accent);
+}
+.scn.t-dawn { --sky1: color-mix(in srgb, var(--brand) 50%, #FFB59A); --sky2: #FFE3B3; --far: color-mix(in srgb, var(--brand) 38%, #F4C6B8); --mid: color-mix(in srgb, var(--brand) 52%, #E8B9B0); --sun: #FFB547; --cloud: #FFE6D2; --ground: color-mix(in srgb, var(--brand) 40%, #F6D9C6); --wall: color-mix(in srgb, var(--brand) 8%, #FFF1E2); --floor: color-mix(in srgb, var(--brand) 20%, #F7E3D2); }
+.scn.t-dusk { --sky1: color-mix(in srgb, var(--ink) 84%, var(--brand)); --sky2: color-mix(in srgb, #FF8FB1 38%, var(--brand)); --far: color-mix(in srgb, var(--brand) 40%, var(--ink)); --mid: color-mix(in srgb, var(--brand) 54%, var(--ink)); --hosp: color-mix(in srgb, #fff 82%, var(--brand)); --cloud: color-mix(in srgb, #fff 38%, var(--brand));
+  --wall: color-mix(in srgb, var(--brand) 38%, var(--ink)); --wall2: color-mix(in srgb, var(--brand) 30%, var(--ink)); --floor: color-mix(in srgb, var(--brand) 30%, var(--ink)); --floor2: color-mix(in srgb, var(--brand) 42%, var(--ink));
+  --furn: color-mix(in srgb, var(--brand) 62%, var(--ink)); --furn2: color-mix(in srgb, var(--brand) 40%, var(--ink)); --ground: color-mix(in srgb, var(--brand) 34%, var(--ink)); --panel2: color-mix(in srgb, var(--brand) 50%, var(--ink)); --frame: color-mix(in srgb, var(--brand) 55%, var(--ink));
+  --door: color-mix(in srgb, var(--brand) 40%, var(--ink)); --doorin: color-mix(in srgb, var(--brand) 28%, var(--ink)); --ceil: color-mix(in srgb, var(--brand) 26%, var(--ink)); --tree: #2C8F69; --road: color-mix(in srgb, var(--ink) 80%, var(--brand)); }
+.scn.t-night { --sky1: color-mix(in srgb, var(--ink) 94%, #000); --sky2: color-mix(in srgb, var(--ink) 74%, var(--brand)); --far: color-mix(in srgb, var(--brand) 22%, var(--ink)); --mid: color-mix(in srgb, var(--brand) 34%, var(--ink)); --hosp: color-mix(in srgb, #fff 70%, var(--brand)); --cloud: color-mix(in srgb, #fff 16%, var(--ink));
+  --wall: color-mix(in srgb, var(--brand) 22%, var(--ink)); --wall2: color-mix(in srgb, var(--brand) 16%, var(--ink)); --floor: color-mix(in srgb, var(--brand) 18%, var(--ink)); --floor2: color-mix(in srgb, var(--brand) 28%, var(--ink));
+  --furn: color-mix(in srgb, var(--brand) 46%, var(--ink)); --furn2: color-mix(in srgb, var(--brand) 28%, var(--ink)); --ground: color-mix(in srgb, var(--brand) 20%, var(--ink)); --panel2: color-mix(in srgb, var(--brand) 40%, var(--ink)); --frame: color-mix(in srgb, var(--brand) 40%, var(--ink));
+  --door: color-mix(in srgb, var(--brand) 30%, var(--ink)); --doorin: color-mix(in srgb, var(--brand) 20%, var(--ink)); --ceil: color-mix(in srgb, var(--brand) 14%, var(--ink)); --tree: #1E6F52; --road: color-mix(in srgb, var(--ink) 88%, var(--brand)); --dark: color-mix(in srgb, var(--ink) 92%, #000); --screen: color-mix(in srgb, var(--ink) 80%, var(--brand)); --win: #CFE3FF; }
+.sk1 { stop-color: var(--sky1); } .sk2 { stop-color: var(--sky2); } .gl1 { stop-color: var(--gl1); } .gl2 { stop-color: var(--gl2); stop-opacity: 0; }
+
+/* colour roles used by the scene generators (k = filled shapes, s = outlines) */
+.k-far { fill: var(--far); } .k-mid { fill: var(--mid); } .k-hosp { fill: var(--hosp); } .k-wall { fill: var(--wall); } .k-wall2 { fill: var(--wall2); } .k-floor { fill: var(--floor); } .k-floor2 { fill: var(--floor2); }
+.k-furn { fill: var(--furn); } .k-furn2 { fill: var(--furn2); } .k-dark { fill: var(--dark); } .k-screen { fill: var(--screen); } .k-lit { fill: var(--lit); } .k-win { fill: var(--win); } .k-panel { fill: var(--panel); stroke: var(--accent); }
+.k-panel2 { fill: var(--panel2); } .k-ground { fill: var(--ground); } .k-road { fill: var(--road); } .k-tree { fill: var(--tree); } .k-trunk { fill: var(--trunk); } .k-cloud { fill: var(--cloud); opacity: .92; } .k-sun { fill: var(--sun); } .k-moon { fill: var(--moon); }
+.k-frame { fill: var(--frame); } .k-lamp { fill: var(--lamp); } .k-door { fill: var(--door); } .k-doorin { fill: var(--doorin); } .k-ceil { fill: var(--ceil); } .k-floorglow { fill: var(--floorglow); } .k-darkwall { fill: var(--darkwall); }
+.k-rack { fill: var(--rack); } .k-rack2 { fill: var(--rack2); } .k-unit { fill: var(--unit); } .k-vent { fill: var(--vent); } .k-green { fill: var(--green); } .k-red { fill: var(--red); } .k-acc { fill: var(--accent); } .k-brandc { fill: var(--brand); }
+.k-white { fill: #fff; } .k-beam { fill: var(--beam); } .k-ring { stroke: var(--ring); } .k-ringv { stroke: var(--accent); } .k-gantryf { fill: color-mix(in srgb, var(--far) 70%, var(--ink)); }
+.k-flame1 { fill: #FF8A3D; } .k-flame2 { fill: #FFE07A; }
+.s-gantry { stroke: color-mix(in srgb, var(--far) 70%, var(--ink)); fill: none; } .s-acc { stroke: var(--accent); fill: none; } .s-cable { stroke: var(--cable); fill: none; opacity: .75; } .s-white { stroke: #fff; fill: none; }
+.star { fill: #fff; animation: twinkle 3s ease-in-out infinite; } .halo { opacity: .55; }
+
+/* ---------- ambient motion ---------- */
+.px-far { animation: driftA 16s ease-in-out infinite alternate; } .px-mid { animation: driftB 11s ease-in-out infinite alternate; }
+.cloud.cl1 { animation: cloudA 38s linear infinite; } .cloud.cl2 { animation: cloudA 52s linear -20s infinite; }
+.k-lit { animation: winlit 5s ease-in-out infinite; } .lampbulb, .panelglow { animation: glow 3s ease-in-out infinite; }
+.led { animation: led 1.8s steps(2, jump-none) infinite; } .slotblink { animation: led 2.4s steps(2, jump-none) infinite; }
+.growbar { transform-box: fill-box; transform-origin: bottom; animation: grow 3.6s ease-in-out infinite alternate; }
+.drawline { stroke-dasharray: 400; stroke-dashoffset: 400; animation: drawl 4s ease-in-out infinite; } .pulsedot { transform-box: fill-box; transform-origin: center; animation: pulseS 1.2s ease-in-out infinite; }
+.scanline { animation: scan 5s ease-in-out infinite alternate; } .caret { animation: caret 1s steps(2, jump-none) infinite; }
+.steam .st1 { animation: steam 3s ease-in-out infinite; } .steam .st2 { animation: steam 3s ease-in-out -1.4s infinite; }
+.rocket { animation: rocket 3.2s ease-in-out infinite; } .flame { transform-box: fill-box; transform-origin: top; animation: flame .18s ease-in-out infinite alternate; }
+.smoke { transform-box: fill-box; transform-origin: center; animation: puff 3s ease-out infinite; } .road-dash { animation: road 6s linear infinite; } .cross { animation: glow 2.6s ease-in-out infinite; } .gurney { animation: gurney 14s linear infinite alternate; }
+.leaf { transform-box: fill-box; transform-origin: bottom; animation: sway 4s ease-in-out infinite alternate; }
+
+/* ---------- props (the object of the moment) ---------- */
+.prop svg .i { fill: var(--ink); } .prop svg .b { fill: var(--brand); } .prop svg .a { fill: var(--accent); } .prop svg .r { fill: #E5484D; } .prop svg .g { fill: #2DB67D; } .prop svg .l { fill: var(--tint); } .prop svg .w { fill: #fff; }
+.prop svg .si { stroke: var(--ink); } .prop svg .sb { stroke: var(--brand); } .prop svg .sr { stroke: #E5484D; } .prop svg .sl { stroke: var(--tint-line); } .prop svg .sa { stroke: var(--accent); }
+.prop svg .pulse { transform-box: fill-box; transform-origin: center; animation: pulseS 1.1s ease-in-out infinite; } .prop svg .beat { transform-box: fill-box; transform-origin: center; animation: beat 1s ease-in-out infinite; }
+.prop svg .hand { transform-origin: 60px 62px; animation: spin 6s linear infinite; } .prop svg .gbar { transform-box: fill-box; transform-origin: bottom; animation: grow 3s ease-in-out infinite alternate; }
+.prop svg .draw { stroke-dasharray: 160; stroke-dashoffset: 160; animation: drawl 3.4s ease-in-out infinite; } .prop svg .ring { animation: ringfill 3s ease-in-out infinite alternate; }
+.prop svg .led { animation: led 1.6s steps(2, jump-none) infinite; } .prop svg .wig { transform-box: fill-box; transform-origin: center; animation: wig 1.2s ease-in-out infinite; }
+.prop svg .tap { transform-box: fill-box; transform-origin: center; animation: tap 1.5s ease-out infinite; } .prop svg .typ { animation: blink .9s infinite; } .prop svg .slash { stroke-dasharray: 90; animation: drawl 3s ease-in-out infinite; }
+.prop svg .neq { transform-box: fill-box; transform-origin: center; animation: wig 1.6s ease-in-out infinite; } .prop svg .hl { animation: blink 1.4s infinite; }
+.prop svg .bub1 { animation: bubin 3.4s ease infinite; } .prop svg .bub2 { animation: bubin 3.4s .5s ease infinite; } .prop svg .bub3 { animation: bubin 3.4s 1s ease infinite; }
+
+/* ---------- character expressions ---------- */
+.face-svg .eyes { transform-box: fill-box; transform-origin: center; animation: eyeblink 5.4s infinite; }
+.face-svg .talkmouth { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.talking .face-svg .talkmouth { animation: talk .26s ease-in-out 9 alternate; }   /* a short burst, then the mouth rests by itself */
+.face-svg .spk { transform-box: fill-box; transform-origin: center; animation: spark 1.4s ease-in-out infinite; } .face-svg .drip { animation: drip 2s ease-in infinite; }
+.face-svg .dots3 circle { animation: blink 1.2s infinite; } .face-svg .shk { transform-box: fill-box; transform-origin: center; animation: wig .5s ease-in-out infinite; }
+
+@keyframes driftA { from { transform: translateX(-7px); } to { transform: translateX(7px); } } @keyframes driftB { from { transform: translateX(10px); } to { transform: translateX(-10px); } }
+@keyframes cloudA { from { transform: translateX(-140px); } to { transform: translateX(760px); } } @keyframes twinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes winlit { 0%, 100% { opacity: .95; } 50% { opacity: .5; } } @keyframes glow { 0%, 100% { opacity: 1; } 50% { opacity: .62; } } @keyframes led { 0%, 100% { opacity: 1; } 50% { opacity: .12; } }
+@keyframes grow { from { transform: scaleY(.45); } to { transform: scaleY(1); } } @keyframes drawl { 0% { stroke-dashoffset: 400; } 55%, 100% { stroke-dashoffset: 0; } } @keyframes pulseS { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.28); } }
+@keyframes scan { from { transform: translateX(0); } to { transform: translateX(430px); } } @keyframes caret { 0%, 100% { opacity: 1; } 50% { opacity: 0; } } @keyframes steam { 0% { opacity: 0; transform: translateY(6px); } 40% { opacity: .7; } 100% { opacity: 0; transform: translateY(-14px); } }
+@keyframes rocket { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } } @keyframes flame { from { transform: scaleY(.8); } to { transform: scaleY(1.25); } } @keyframes puff { 0% { transform: scale(.7); opacity: .9; } 100% { transform: scale(1.6); opacity: 0; } }
+@keyframes road { from { transform: translateX(0); } to { transform: translateX(-48px); } } @keyframes gurney { from { transform: translateX(0); } to { transform: translateX(-40px); } } @keyframes sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+@keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.14); } 30% { transform: scale(1); } 45% { transform: scale(1.1); } } @keyframes spin { to { transform: rotate(360deg); } } @keyframes ringfill { from { stroke-dasharray: 40 226; } to { stroke-dasharray: 215 226; } }
+@keyframes wig { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } } @keyframes tap { 0% { transform: scale(.4); opacity: 1; } 100% { transform: scale(2); opacity: 0; } } @keyframes bubin { 0%, 12% { opacity: 0; transform: translateY(6px); } 24%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes eyeblink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.08); } } @keyframes talk { from { opacity: 1; transform: scaleY(.25) scaleX(.8); } to { opacity: 1; transform: scaleY(1) scaleX(1.05); } }
+@keyframes spark { 0%, 100% { transform: scale(.5) rotate(0); opacity: .5; } 50% { transform: scale(1.15) rotate(25deg); opacity: 1; } } @keyframes drip { 0% { transform: translateY(-3px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
+
+/* ================= layout: scene layer + bottom sheet ================= */
+.stage { --sh: 440; --fw: 236; }
+.has-scn .ring { display: none; }
+.scn-layer { position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: calc(var(--sh) * var(--px)); overflow: hidden; pointer-events: none; will-change: transform; background: var(--sky1); animation: stageIn .5s ease both; }
+.scn-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.has-scn .body { padding: 0; }
+.has-scn .spacer { flex: none; height: calc((var(--sh) - 98 - 42) * var(--px)); }   /* the scene keeps its full height, so both characters always show above the sheet */
+.sheet { position: relative; flex: 1; background: var(--tint); border-radius: calc(40 * var(--px)) calc(40 * var(--px)) 0 0; padding: calc(20 * var(--px)) calc(24 * var(--px)) calc(44 * var(--px)); box-shadow: 0 -14px 34px rgb(var(--ink-rgb) / .18); }
+.sheet::before { content: ""; display: block; width: calc(90 * var(--px)); min-width: 40px; height: 5px; border-radius: 9px; background: rgb(var(--ink-rgb) / .16); margin: 0 auto calc(22 * var(--px)); }
+.dark.has-scn .sheet { background: linear-gradient(180deg, var(--dark-2), var(--dark-3)); box-shadow: 0 -14px 34px rgba(0, 0, 0, .4); }
+.dark.has-scn .sheet::before { background: rgba(255, 255, 255, .22); }
+.has-scn .tools { top: calc(16 * var(--px)); }
+
+/* characters standing in the scene */
+.cast-scn { position: absolute; inset: 0; }
+.fig { position: absolute; bottom: calc(-26 * var(--px)); width: calc(var(--fw) * var(--px)); transform-origin: 50% 100%; transition: transform .55s cubic-bezier(.2, 1.3, .4, 1), filter .5s; }
+.fig.l { left: calc(-6 * var(--px)); } .fig.r { right: calc(-6 * var(--px)); }
+.fig .bob { transform-origin: 50% 100%; animation: bob 3.4s ease-in-out infinite; } .fig.r .bob { animation-delay: -1.5s; }
+.fig svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .3)); }
+.fig .avbg { display: none; }
+.fig:not(.on) { transform: scale(.9); filter: saturate(.7) brightness(.88); } .fig.on { transform: scale(1.04); }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(-8 * var(--px))); } }
+
+/* the floating object + call-out chips */
+.prop { position: absolute; left: 50%; top: calc(var(--pt, 112) * var(--px)); width: calc(var(--pw, 176) * var(--px)); aspect-ratio: 1; margin-left: calc(var(--pw, 176) * var(--px) / -2); }
+.prop-card { width: 100%; height: 100%; padding: 12%; background: rgba(255, 255, 255, .95); border-radius: 26%; box-shadow: 0 16px 34px rgba(0, 0, 0, .28), 0 0 0 calc(6 * var(--px)) rgba(255, 255, 255, .28); animation: propIn .7s .25s cubic-bezier(.2, 1.5, .4, 1) backwards, float 3.6s 1s ease-in-out infinite; }
+.prop svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@keyframes propIn { from { opacity: 0; transform: scale(.4) rotate(-8deg); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(-9 * var(--px))); } }
+.co { position: absolute; max-width: calc(214 * var(--px)); padding: calc(9 * var(--px)) calc(16 * var(--px)); border-radius: calc(18 * var(--px)); background: #fff; color: var(--ink); font-weight: 700; line-height: 1.25;
+  text-wrap: balance; font-size: max(calc(10.5px * var(--tx, 1)), calc(21 * var(--px) * var(--tx, 1))); box-shadow: 0 8px 20px rgba(0, 0, 0, .24);
+  animation: coIn .55s var(--d, 1s) cubic-bezier(.2, 1.6, .4, 1) backwards, coFloat 3.4s calc(var(--d, 1s) + .55s) ease-in-out infinite; }
+.co.l { right: calc(478 * var(--px)); } .co.r { left: calc(478 * var(--px)); }
+.co::before { content: ""; position: absolute; top: 50%; width: calc(26 * var(--px)); border-top: 2px dashed rgba(255, 255, 255, .9); }
+.co.l::before { left: 100%; } .co.r::before { right: 100%; }
+.co::after { content: ""; position: absolute; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px #fff; animation: ping 1.8s ease-out infinite; }
+.co.l::after { left: calc(100% + 26 * var(--px) - 5px); } .co.r::after { right: calc(100% + 26 * var(--px) - 5px); }
+.co.hi { background: var(--accent); }
+@keyframes coIn { from { opacity: 0; transform: translateX(var(--fx, 0)) scale(.5); } to { opacity: 1; transform: none; } }
+@keyframes coFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(-6 * var(--px))); } }
+@keyframes ping { 0% { box-shadow: 0 0 0 2px #fff, 0 0 0 2px rgb(var(--brand-rgb) / .7); } 100% { box-shadow: 0 0 0 2px #fff, 0 0 0 12px rgb(var(--brand-rgb) / 0); } }
+.co.l { --fx: 30px; } .co.r { --fx: -30px; }
+
+/* ---------- intro: one speech call-out at a time ---------- */
+.solo { min-height: calc(250 * var(--px)); }
+.solo .msg { margin-top: 0; } .solo .bub { animation: pop .45s cubic-bezier(.2, 1.4, .4, 1) backwards; }
+.pager { display: flex; justify-content: center; gap: calc(12 * var(--px)); margin-top: calc(20 * var(--px)); }
+.pager i { width: calc(14 * var(--px)); min-width: 7px; aspect-ratio: 1; border-radius: 50%; background: rgb(var(--ink-rgb) / .2); transition: background .3s, transform .3s; }
+.pager i.on { background: var(--brand); transform: scale(1.35); } .pager i.done { background: rgb(var(--brand-rgb) / .55); }
+
+/* ---------- cover: skyline rising behind the title ---------- */
+.stage.cover-st .scn-layer { top: auto; bottom: 0; height: calc(var(--sh) * var(--px)); -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 34%); mask-image: linear-gradient(180deg, transparent 0, #000 34%); background: none; z-index: 0; }
+.stage.cover-st .scroll { z-index: 2; } .stage.cover-st .foot { z-index: 4; }
+
+/* ---------- chapter cards between stages ---------- */
+.stage.chapter .scn-layer { top: 0; bottom: 0; height: auto; filter: blur(1.5px) saturate(.9); transform: scale(1.05); }
+.stage.chapter .scn-layer .scn-svg { height: 100%; }
+.scn-dim { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgb(var(--ink-rgb) / .62), rgb(var(--ink-rgb) / .9)); }
+.body.chap { align-items: center; justify-content: center; text-align: center; gap: calc(26 * var(--px)); cursor: pointer; }
+.chap-ring { display: grid; place-items: center; width: calc(250 * var(--px)); min-width: 118px; aspect-ratio: 1; border-radius: 50%; border: calc(10 * var(--px)) solid rgba(255, 255, 255, .92); background: rgb(var(--brand-rgb) / .55); font-family: var(--serif); font-weight: 700; font-size: max(calc(54px * var(--tx, 1)), calc(132 * var(--px) * var(--tx, 1))); line-height: 1; box-shadow: 0 0 0 calc(18 * var(--px)) rgba(255, 255, 255, .12); animation: ringIn .8s cubic-bezier(.2, 1.4, .4, 1) backwards; }
+@keyframes ringIn { from { opacity: 0; transform: scale(.3) rotate(-90deg); } to { opacity: 1; transform: none; } }
+.chap-k { display: inline-block; padding: calc(8 * var(--px) * var(--tx, 1)) calc(22 * var(--px) * var(--tx, 1)); border-radius: 999px; background: var(--accent); color: var(--ink); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: max(calc(11px * var(--tx, 1)), calc(20 * var(--px) * var(--tx, 1))); animation: fadeUp .6s .35s backwards; }
+h1.chap-t { margin: 0; font-family: var(--serif); font-weight: 700; font-size: max(calc(38px * var(--tx, 1)), calc(92 * var(--px) * var(--tx, 1))); line-height: 1.08; animation: fadeUp .6s .5s backwards; }
+.chap-line { margin: 0; max-width: 88%; color: var(--tint-text); font-weight: 500; font-size: max(calc(15px * var(--tx, 1)), calc(28 * var(--px) * var(--tx, 1))); line-height: 1.4; animation: fadeUp .6s .7s backwards; }
+.chap-dots { display: flex; gap: calc(12 * var(--px)); animation: fadeUp .6s .85s backwards; }
+.chap-dots i { width: calc(64 * var(--px)); min-width: 26px; height: max(5px, calc(9 * var(--px))); border-radius: 9px; background: rgba(255, 255, 255, .26); }
+.chap-dots i.done { background: rgba(255, 255, 255, .75); } .chap-dots i.on { background: var(--accent); animation: glow 1s infinite; }
+.chap-tap { margin-top: calc(10 * var(--px)); font-size: max(calc(12px * var(--tx, 1)), calc(20 * var(--px) * var(--tx, 1))); opacity: .65; font-weight: 600; animation: fadeUp .6s 1.2s backwards, blink 2s 1.8s infinite; }
+
+/* ---------- finals: weather and light follow the outcome ---------- */
+.rain { position: absolute; inset: 0; opacity: .4; background-image: linear-gradient(100deg, transparent 46%, rgba(255, 255, 255, .55) 50%, transparent 54%); background-size: 24px 70px; animation: rain .45s linear infinite; }
+.rain.b { background-size: 38px 110px; opacity: .25; animation-duration: .7s; }
+@keyframes rain { to { background-position: -24px 70px; } }
+.alarm { position: absolute; inset: 0; background: radial-gradient(circle at 50% 28%, rgba(229, 72, 77, .55), transparent 62%); animation: alarm 1.3s ease-in-out infinite; }
+@keyframes alarm { 0%, 100% { opacity: .15; } 50% { opacity: .9; } }
+.rays { position: absolute; left: 50%; top: 55%; width: 190%; aspect-ratio: 1; margin: -95% 0 0 -95%; background: repeating-conic-gradient(rgba(255, 244, 190, .34) 0 7deg, transparent 7deg 22deg); -webkit-mask-image: radial-gradient(circle, #000 0, transparent 62%); mask-image: radial-gradient(circle, #000 0, transparent 62%); animation: spin 40s linear infinite; }
+.fig.cheer .bob { animation: hop .7s ease-in-out infinite; } @keyframes hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(-26 * var(--px))); } }
+.fig.droop .bob { animation: none; transform: translateY(calc(10 * var(--px))); }
+.has-scn .th + .feed, .has-scn .steps { margin-top: 0; }
+
+.has-scn .trow { padding-right: 0; }
+.has-scn .steps { margin-bottom: calc(14 * var(--px)); }
+.has-scn .sheet .th .sub { margin-top: calc(8 * var(--px) * var(--tx, 1)); }
+@media (prefers-reduced-motion: reduce) { .scn *, .prop *, .face-svg *, .fig *, .co, .co::after, .prop-card, .rain, .alarm, .rays, .chap-ring { animation: none !important; } }
+
+/* ================= v3: tap-driven flow, series title screen, "Others" ================= */
+.opts.show .opt { animation-delay: calc(var(--i) * .05s); }
+.solo { min-height: calc(210 * var(--px)); }
+.has-scn .msg { margin-top: calc(16 * var(--px)); }
+.has-scn .th + .msg, .has-scn .solo .msg { margin-top: calc(18 * var(--px)); }
+.has-scn .opts { margin-top: calc(20 * var(--px)); }
+.has-scn .opt:not(.deg) { padding-top: calc(20 * var(--px)); padding-bottom: calc(20 * var(--px)); }
+
+/* title screen */
+.body.cover { gap: calc(26 * var(--px)); padding-top: calc(40 * var(--px)); padding-bottom: calc(40 * var(--px)); }
+.series { display: inline-flex; align-items: center; gap: calc(10 * var(--px)); padding: calc(10 * var(--px) * var(--tx, 1)) calc(26 * var(--px) * var(--tx, 1)); border-radius: 999px; background: var(--accent); color: var(--ink);
+  font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: max(calc(11px * var(--tx, 1)), calc(21 * var(--px) * var(--tx, 1))); }
+.series .ico { font-size: 1.15em; }
+.body.cover h1.cover-t { font-size: max(calc(40px * var(--tx, 1)), calc(98 * var(--px) * var(--tx, 1))); line-height: 1.08; text-wrap: balance; }
+.body.cover .cover-sub { font-size: max(calc(15px * var(--tx, 1)), calc(30 * var(--px) * var(--tx, 1))); letter-spacing: 0; font-weight: 500; margin: 0; }
+.csteps { list-style: none; margin: calc(4 * var(--px)) 0 0; padding: 0; display: flex; justify-content: center; gap: calc(22 * var(--px)); width: 100%; }
+.csteps li { flex: 1; max-width: calc(200 * var(--px)); display: flex; flex-direction: column; align-items: center; gap: calc(12 * var(--px)); }
+.cs-i { display: grid; place-items: center; width: calc(112 * var(--px)); min-width: 52px; aspect-ratio: 1; border-radius: 28%; background: rgba(255, 255, 255, .14); border: 2px solid rgba(255, 255, 255, .32); color: #fff; font-size: max(calc(22px * var(--tx, 1)), calc(46 * var(--px) * var(--tx, 1))); backdrop-filter: blur(4px); }
+.cs-t { font-weight: 600; line-height: 1.3; text-align: center; font-size: max(calc(12px * var(--tx, 1)), calc(23 * var(--px) * var(--tx, 1))); }
+
+/* "Others" */
+.flabel { display: block; margin: calc(20 * var(--px)) 0 calc(10 * var(--px)); font-weight: 700; color: var(--ink); font-size: max(calc(12px * var(--tx, 1)), calc(22 * var(--px) * var(--tx, 1))); }
+.field { width: 100%; box-sizing: border-box; padding: calc(24 * var(--px)) calc(28 * var(--px)); border-radius: calc(26 * var(--px)); border: max(2px, calc(4 * var(--px))) solid var(--tint-line); background: #fff; color: var(--ink); font: inherit; font-weight: 600; font-size: max(16px, calc(30 * var(--px) * var(--tx, 1))); outline: none; }
+.field:focus { border-color: var(--brand); box-shadow: 0 0 0 calc(8 * var(--px)) rgb(var(--brand-rgb) / .18); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
